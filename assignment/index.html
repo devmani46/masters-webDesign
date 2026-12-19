@@ -1,0 +1,52 @@
+<!-- Please create an HTML form that uses HTML5 validation and includes at least 10 input fields with different data types. -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML FORMS</title>
+</head>
+
+<body>
+    <!-- HTML form that uses HTML5 validation and includes at least 10 input fields with different data types. -->
+    <form>
+
+        <label>Text: <input type="text" required minlength="3"></label><br><br>
+        <label>Email: <input type="email" required></label><br><br>
+        <label>Password: <input type="password" required minlength="6"></label><br><br>
+        <label>Phone: <input type="tel" title="Enter 10 digits" required></label><br><br>
+        <label>URL: <input type="url" required></label><br><br>
+        <label>Date: <input type="date" required></label><br><br>
+        <label>Time: <input type="time" required></label><br><br>
+        <label>Date & Time: <input type="datetime-local" required></label><br><br>
+        <label>Search: <input type="search" required></label><br><br>
+        <label>Checkbox: <input type="checkbox" required></label><br><br>
+
+        <!-- example of <select> only fixed options </select> -->
+        <label for="country">Country:</label><br />
+        <select id="country" name="country" required>
+            <option value="">Select a country</option>
+            <option value="nepal">Nepal</option>
+            <option value="india">India</option>
+            <option value="usa">USA</option>
+            <option value="uk">UK</option>
+        </select><br /><br />
+
+
+        <!-- example of <datalist> helpful autocomplete suggestions and free text </datalist> -->
+        <label for="city">City (Suggestions):</label><br />
+        <input type="text" id="city" name="city" list="citylist" required />
+        <datalist id="citylist">
+            <option value="Kathmandu">
+            <option value="Delhi">
+            <option value="New York">
+            <option value="London">
+        </datalist><br /><br />
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+
+</html>
