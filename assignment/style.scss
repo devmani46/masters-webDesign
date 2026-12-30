@@ -1,0 +1,140 @@
+// Variables 
+$primary: #4f46e5;
+$bg: #e5e7eb; 
+$text: #1e293b;
+$muted: #64748b;
+$border: #cbd5e1;
+$input-bg: #f8fafc;
+$radius: 10px;
+$padding: 14px;
+
+// Base 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: $text;
+    background: $bg;
+    padding: 20px 15px;
+}
+
+// Container / card 
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+
+    h1 {
+        margin: 0 0 8px;
+        text-align: center;
+        color: $primary;
+    }
+
+    .subtitle {
+        margin: 0 0 25px;
+        text-align: center;
+        color: $muted;
+    }
+}
+
+//  Form (responsive grid) 
+form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+
+    @media (min-width: 700px) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.form-group {
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    input,
+    select {
+        width: 100%;
+        padding: $padding;
+        font-size: 16px; 
+        color: $text;
+        background: $input-bg;
+        border: 1.5px solid $border;
+        border-radius: $radius;
+
+        &:focus {
+            outline: none;
+            border-color: $primary;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+    }
+
+    &.full {
+        @media (min-width: 700px) {
+            grid-column: 1 / -1;
+        }
+    }
+
+    &.checkbox {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+
+        input {
+            width: auto;
+            margin-top: 3px;
+            accent-color: $primary;
+        }
+
+        label {
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+    }
+}
+
+//  Buttons 
+.btn-row {
+    display: flex;
+    gap: 12px;
+
+    .btn {
+        flex: 1;
+        padding: $padding;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 999px;
+        cursor: pointer;
+
+        &.submit {
+            color: #fff;
+            background: $primary;
+            border: none;
+
+            &:hover {
+                opacity: 0.9;
+            }
+        }
+
+        &.reset {
+            color: $primary;
+            background: #fff;
+            border: 1.5px solid $border;
+
+            &:hover {
+                border-color: $primary;
+            }
+        }
+    }
+}
