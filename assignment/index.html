@@ -1,4 +1,5 @@
-<!-- Please create an HTML form that uses HTML5 validation and includes at least 10 input fields with different data types. -->
+<!-- Assignment 2: HTML form with HTML5 validation (12 fields),
+     made responsive + decorative using SCSS only (style.scss -> style.css). -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -6,47 +7,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTML FORMS</title>
+    <title>Assignment 2 - Registration Form</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- HTML form that uses HTML5 validation and includes at least 10 input fields with different data types. -->
-    <form>
+    <main class="container">
+        <h1>Registration Form</h1>
+        <p class="subtitle">Assignment 2: Responsive form styled with SCSS</p>
 
-        <label>Text: <input type="text" required minlength="3"></label><br><br>
-        <label>Email: <input type="email" required></label><br><br>
-        <label>Password: <input type="password" required minlength="6"></label><br><br>
-        <label>Phone: <input type="tel" title="Enter 10 digits" required></label><br><br>
-        <label>URL: <input type="url" required></label><br><br>
-        <label>Date: <input type="date" required></label><br><br>
-        <label>Time: <input type="time" required></label><br><br>
-        <label>Date & Time: <input type="datetime-local" required></label><br><br>
-        <label>Search: <input type="search" required></label><br><br>
-        <label>Checkbox: <input type="checkbox" required></label><br><br>
+        <form action="#" method="post">
+            <div class="form-group">
+                <label for="fullname">Full name</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your Full Name" required
+                    minlength="3">
+            </div>
 
-        <!-- example of <select> only fixed options </select> -->
-        <label for="country">Country:</label><br />
-        <select id="country" name="country" required>
-            <option value="">Select a country</option>
-            <option value="nepal">Nepal</option>
-            <option value="india">India</option>
-            <option value="usa">USA</option>
-            <option value="uk">UK</option>
-        </select><br /><br />
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
 
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="At least 6 characters" required
+                    minlength="6">
+            </div>
 
-        <!-- example of <datalist> helpful autocomplete suggestions and free text </datalist> -->
-        <label for="city">City (Suggestions):</label><br />
-        <input type="text" id="city" name="city" list="citylist" required />
-        <datalist id="citylist">
-            <option value="Kathmandu">
-            <option value="Delhi">
-            <option value="New York">
-            <option value="London">
-        </datalist><br /><br />
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="10 digits" pattern="[0-9]{10}"
+                    title="Enter exactly 10 digits" required>
+            </div>
 
-        <button type="submit">Submit</button>
-    </form>
+            <div class="form-group">
+                <label for="website">Website / URL</label>
+                <input type="url" id="website" name="website" placeholder="https://example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="search">Search</label>
+                <input type="search" id="search" name="search" placeholder="Search..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country" name="country" required>
+                    <option value="">Select a country</option>
+                    <option value="nepal">Nepal</option>
+                    <option value="india">India</option>
+                    <option value="usa">USA</option>
+                    <option value="uk">UK</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="city">City (suggestions)</label>
+                <input type="text" id="city" name="city" list="citylist" placeholder="Start typing a city" required>
+                <datalist id="citylist">
+                    <option value="Kathmandu"></option>
+                    <option value="Delhi"></option>
+                    <option value="New York"></option>
+                    <option value="London"></option>
+                </datalist>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Time</label>
+                <input type="time" id="time" name="time" required>
+            </div>
+
+            <div class="form-group full">
+                <label for="datetime">Date &amp; Time</label>
+                <input type="datetime-local" id="datetime" name="datetime" required>
+            </div>
+
+            <div class="form-group checkbox full">
+                <input type="checkbox" id="agree" name="agree" required>
+                <label for="agree">I agree to the terms and confirm the details above are correct.</label>
+            </div>
+
+            <div class="btn-row full">
+                <button type="reset" class="btn reset">Reset</button>
+                <button type="submit" class="btn submit">Submit</button>
+            </div>
+        </form>
+    </main>
 </body>
 
 </html>
